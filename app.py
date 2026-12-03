@@ -1,1 +1,158 @@
 
+from pathlib import Path
+import pandas as pd
+import streamlit as st
+
+# Configure dashboard
+st.set_page_config(
+    page_title="U.S. Labor Market Monitor",
+    page_icon="📊",
+    layout="wide")
+
+# Apply dashboard styling
+st.markdown("""
+<style>
+    .block-container {
+        padding-top: 2.5rem;
+        padding-bottom: 3rem;
+        max-width: 1400px;
+    }
+    h1 {
+        color: #17324D;
+        font-weight: 700;
+        letter-spacing: -1px;
+    }
+    .subtitle {
+        color: #64748B;
+        font-size: 1rem;
+        margin-top: -12px;
+        margin-bottom: 25px;
+    }
+    div[data-testid="stMetric"] {
+        background-color: #F5F8FC;
+        border: 1px solid #E2E8F0;
+        padding: 18px;
+        border-radius: 10px;
+    }
+    div[data-testid="stMetricLabel"] {
+        color: #475569;
+    }
+</style>
+""", unsafe_allow_html=True)
+
+# Load historical data
+DATA_PATH = Path("data/labor_market_data.csv")
+
+@st.cache_data
+def load_data(path):
+    data = pd.read_csv(path, parse_dates=["date"])
+    data["value"] = pd.to_numeric(data["value"], errors="coerce")
+    data = data.dropna(subset=["date", "value"])
+    data = data.sort_values(["series_id", "date"])
+    return data
+
+# Check that the dataset exists
+if not DATA_PATH.exists():
+    st.error("The historical data file could not be found.")
+    st.stop()
+
+data = load_data(DATA_PATH)
+
+# Retrieve the latest observation for each indicator
+def latest_observation(indicator):
+    observations = data[data["series_name"] == indicator].sort_values("date")
+
+    if observations.empty:
+        return None
+
+    return observations.iloc[-1]
+
+# Dashboard heading
+st.title("U.S. Labor Market Monitor")
+
+st.markdown(
+    '<p class="subtitle">Tracking employment, wages, inflation, and productivity across the U.S. economy.</p>',
+    unsafe_allow_html=True)
+
+# Calculate headline indicators
+unemployment = latest_observation("Unemployment Rate")
+employment = latest_observation("Total Nonfarm Employment")
+earnings = latest_observation("Average Hourly Earnings")
+cpi = data[data["series_name"] == "Consumer Price Index"].sort_values("date")
+
+# Calculate year-over-year CPI inflation
+inflation_rate = None
+
+if not cpi.empty:
+    latest_cpi = cpi.iloc[-1]
+    prior_date = latest_cpi["date"] - pd.DateOffset(years=1)
+    prior_cpi = cpi[cpi["date"] == prior_date]
+
+    if not prior_cpi.empty:
+        inflation_rate = (
+            (latest_cpi["value"] / prior_cpi.iloc[-1]["value"]) - 1
+        ) * 100
+
+# Display headline indicators
+st.subheader("Labor Market at a Glance")
+
+col1, col2, col3, col4 = st.columns(4)
+
+with col1:
+    if unemployment is not None:
+        st.metric(
+            "Unemployment Rate",
+            f"{unemployment['value']:.1f}%",
+            help=f"Latest observation: {unemployment['date'].strftime('%B %Y')}")
+
+with col2:
+    if employment is not None:
+        st.metric(
+            "Total Nonfarm Employment",
+            f"{employment['value'] / 1000:,.1f}M",
+            help=f"Latest observation: {employment['date'].strftime('%B %Y')}")
+
+with col3:
+    if earnings is not None:
+        st.metric(
+            "Average Hourly Earnings",
+            f"${earnings['value']:.2f}",
+            help=f"Latest observation: {earnings['date'].strftime('%B %Y')}")
+
+with col4:
+    if inflation_rate is not None:
+        st.metric(
+            "CPI Inflation (12 Months)",
+            f"{inflation_rate:.1f}%",
+            help=f"Calculated using CPI observations through {latest_cpi['date'].strftime('%B %Y')}")
+    else:
+        st.metric("CPI Inflation (12 Months)", "Unavailable")
+
+# Display data coverage
+st.divider()
+
+monthly_date = data[data["frequency"] == "Monthly"]["date"].max()
+quarterly_date = data[data["frequency"] == "Quarterly"]["date"].max()
+
+left, right = st.columns(2)
+
+with left:
+    st.caption(
+        f"Monthly data through: {monthly_date.strftime('%B %Y')}")
+
+with right:
+    st.caption(
+        f"Quarterly productivity data through: {quarterly_date.strftime('%B %Y')}")
+
+st.caption(
+    f"Historical coverage: {data['date'].min().strftime('%B %Y')} – "
+    f"{data['date'].max().strftime('%B %Y')} | "
+    f"{data['series_name'].nunique()} indicators | "
+    f"{len(data):,} observations")
+
+st.divider()
+
+st.caption(
+    "Source: U.S. Bureau of Labor Statistics (BLS). "
+    "Employment figures are reported in thousands. "
+    "CPI inflation is calculated as the year-over-year percentage change.")
