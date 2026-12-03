@@ -80,18 +80,23 @@ employment = latest_observation("Total Nonfarm Employment")
 earnings = latest_observation("Average Hourly Earnings")
 cpi = data[data["series_name"] == "Consumer Price Index"].sort_values("date")
 
-# Calculate year-over-year CPI inflation
+# Find the latest CPI observation with a matching month one year earlier
 inflation_rate = None
+inflation_date = None
 
 if not cpi.empty:
-    latest_cpi = cpi.iloc[-1]
-    prior_date = latest_cpi["date"] - pd.DateOffset(years=1)
-    prior_cpi = cpi[cpi["date"] == prior_date]
+    for _, current_cpi in cpi.sort_values("date", ascending=False).iterrows():
+        prior_cpi = cpi[
+            (cpi["date"].dt.year == current_cpi["date"].year - 1) &
+            (cpi["date"].dt.month == current_cpi["date"].month)
+        ]
 
-    if not prior_cpi.empty:
-        inflation_rate = (
-            (latest_cpi["value"] / prior_cpi.iloc[-1]["value"]) - 1
-        ) * 100
+        if not prior_cpi.empty:
+            inflation_rate = (
+                (current_cpi["value"] / prior_cpi.iloc[-1]["value"]) - 1
+            ) * 100
+            inflation_date = current_cpi["date"]
+            break
 
 # Display headline indicators
 st.subheader("Labor Market at a Glance")
@@ -124,7 +129,7 @@ with col4:
         st.metric(
             "CPI Inflation (12 Months)",
             f"{inflation_rate:.1f}%",
-            help=f"Calculated using CPI observations through {latest_cpi['date'].strftime('%B %Y')}")
+            help=f"Calculated using CPI observations through {inflation_date.strftime('%B %Y')}")
     else:
         st.metric("CPI Inflation (12 Months)", "Unavailable")
 
@@ -137,12 +142,10 @@ quarterly_date = data[data["frequency"] == "Quarterly"]["date"].max()
 left, right = st.columns(2)
 
 with left:
-    st.caption(
-        f"Monthly data through: {monthly_date.strftime('%B %Y')}")
+    st.caption(f"Monthly data through: {monthly_date.strftime('%B %Y')}")
 
 with right:
-    st.caption(
-        f"Quarterly productivity data through: {quarterly_date.strftime('%B %Y')}")
+    st.caption(f"Quarterly productivity data through: {quarterly_date.strftime('%B %Y')}")
 
 st.caption(
     f"Historical coverage: {data['date'].min().strftime('%B %Y')} – "
