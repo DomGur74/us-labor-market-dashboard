@@ -156,35 +156,44 @@ st.caption(
 st.divider()
 
 
+
 # Display historical trends
 st.subheader("Historical Labor Market Trends")
 st.caption("Explore how key U.S. labor market indicators have changed over time.")
 
-# Define chart layout
-chart_columns = st.columns(2)
-
+# Define indicators and measurement units
 indicators = [
-    ("Civilian Employment", "Civilian Employment"),
-    ("Total Nonfarm Employment", "Total Nonfarm Employment"),
-    ("Unemployment Rate", "Unemployment Rate"),
-    ("Average Hourly Earnings", "Average Hourly Earnings"),
-    ("Average Weekly Hours", "Average Weekly Hours"),
-    ("Consumer Price Index", "Consumer Price Index"),
-    ("Labor Productivity", "Labor Productivity")]
+    ("Civilian Employment", "Thousands of people"),
+    ("Total Nonfarm Employment", "Thousands of jobs"),
+    ("Unemployment Rate", "Percent"),
+    ("Average Hourly Earnings", "Dollars per hour"),
+    ("Average Weekly Hours", "Hours per week"),
+    ("Consumer Price Index", "Index points"),
+    ("Labor Productivity", "Percent change, annual rate")]
 
 # Create historical trend charts
-for i, (indicator, title) in enumerate(indicators):
+chart_columns = st.columns(2)
+
+for i, (indicator, unit) in enumerate(indicators):
     chart_data = data[data["series_name"] == indicator].sort_values("date")
 
     with chart_columns[i % 2]:
-        st.markdown(f"**{title}**")
+        st.markdown(f"**{indicator}**")
+        st.caption(f"Measurement: {unit}")
 
         if not chart_data.empty:
             chart_data = chart_data[["date", "value"]].set_index("date")
-            chart_data = chart_data.rename(columns={"value": title})
-            st.line_chart(chart_data, height=280)
+            chart_data = chart_data.rename(columns={"value": indicator})
+
+            st.line_chart(
+                chart_data,
+                height=280,
+                x_label="Date",
+                y_label=unit,
+                color="#3B6F9C")
         else:
-            st.warning(f"No data available for {title}.")
+            st.warning(f"No data available for {indicator}.")
+
 
 st.caption(
     "Source: U.S. Bureau of Labor Statistics (BLS). "
