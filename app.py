@@ -238,8 +238,8 @@ for i, (indicator, unit) in enumerate(indicators):
 
                 fig = px.line(chart_data, x="date", y="value", labels={"date": "Date", "value": unit})
                 fig.update_traces(line_color="#3B6F9C")
-                fig.update_layout(height=350, dragmode="select", margin=dict(l=10, r=10, t=20, b=10), showlegend=False)
-                chart_event = st.plotly_chart(fig, key=f"employment_chart_{reset_count}", on_select="rerun", selection_mode="box", use_container_width=True)
+                fig.update_layout(height=350, dragmode="lasso", selectdirection="h", margin=dict(l=10, r=10, t=20, b=10), showlegend=False)
+               chart_event = st.plotly_chart(fig, key=f"employment_chart_{reset_count}", on_select="rerun", selection_mode="lasso", use_container_width=True)
 
                 selected_points = chart_event.selection.points
                 st.write("Selected points:", selected_points)
