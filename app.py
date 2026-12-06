@@ -84,6 +84,7 @@ div[data-testid="stMetricLabel"] { font-size: 1.1rem !important; }
 div[data-testid="stMetricValue"] { font-size: 2rem !important; }
 [data-testid="stMetricDelta"] { font-size: 1rem !important; }
 .stSelectbox div, .stDateInput input { font-size: 1.1rem !important; }
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -141,8 +142,7 @@ if not cpi.empty:
     for _, current_cpi in cpi.sort_values("date", ascending=False).iterrows():
         prior_cpi = cpi[
             (cpi["date"].dt.year == current_cpi["date"].year - 1) &
-            (cpi["date"].dt.month == current_cpi["date"].month)
-        ]
+            (cpi["date"].dt.month == current_cpi["date"].month)]
 
         if not prior_cpi.empty:
             inflation_rate = (
@@ -264,7 +264,7 @@ for i, (indicator, unit) in enumerate(indicators):
                     # Create the interactive Plotly chart
                     fig = px.line(filtered_data, x="date", y="value", markers=True, labels={"date": "Date", "value": unit})
                     fig.update_traces(line_color="#3B6F9C", marker_color="#3B6F9C")
-                    fig.update_layout(height=350, margin=dict(l=10, r=10, t=20, b=10), showlegend=False, hovermode="x unified")
+                    fig.update_layout(height=350, font=dict(size=15, color="#334155"), xaxis=dict(title_font=dict(size=15), tickfont=dict(size=13)), yaxis=dict(title_font=dict(size=15), tickfont=dict(size=13)), margin=dict(l=10, r=10, t=20, b=10), showlegend=False, hovermode="x unified")
 
                     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": True, "scrollZoom": True})
 
