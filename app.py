@@ -241,8 +241,8 @@ for i, (indicator, unit) in enumerate(indicators):
                 fig.update_layout(height=350, dragmode="lasso", selectdirection="h", margin=dict(l=10, r=10, t=20, b=10), showlegend=False)
                 chart_event = st.plotly_chart(fig, key=f"employment_chart_{reset_count}", on_select="rerun", selection_mode="box", use_container_width=True)
                 selected_points = chart_event.selection.points
-                st.write("Selected points:", selected_points)
-
+                st.write("Full chart selection:", chart_event.selection)
+                
                 if selected_points:
                     selected_dates = pd.to_datetime([point["x"] for point in selected_points])
                     start_date = selected_dates.min()
