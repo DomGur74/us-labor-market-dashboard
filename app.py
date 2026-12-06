@@ -154,6 +154,50 @@ if not cpi.empty:
 # Display headline indicators
 st.subheader("Labor Market at a Glance")
 
+# Find the latest two available observations for an indicator
+def get_latest_two_values(indicator):
+    indicator_data = data[data["series_name"] == indicator].dropna(subset=["value"]).sort_values("date")
+    if len(indicator_data) < 2:
+        return None, None
+    return indicator_data.iloc[-1]["value"], indicator_data.iloc[-2]["value"]
+
+# Calculate the latest two available year-over-year CPI inflation rates
+def get_latest_two_cpi_rates():
+    cpi_data = data[data["series_name"] == "Consumer Price Index"].dropna(subset=["value"]).sort_values("date")
+    rates = []
+    for _, observation in cpi_data.iterrows():
+        prior_date = observation["date"] - pd.DateOffset(years=1)
+        prior_value = cpi_data.loc[cpi_data["date"] == prior_date, "value"]
+        if not prior_value.empty and prior_value.iloc[0] != 0:
+            rate = (observation["value"] / prior_value.iloc[0] - 1) * 100
+            rates.append(rate)
+    if len(rates) < 2:
+        return None, None
+    return rates[-1], rates[-2]
+
+# Display a directional change pill
+def display_change_pill(current, previous, unit=""):
+    if current is None or previous is None:
+        color = "#64748B"
+        background = "#E2E8F0"
+        label = "No observation"
+    else:
+        change = current - previous
+        if abs(change) < 0.000001:
+            color = "#64748B"
+            background = "#E2E8F0"
+            label = "— No change"
+        elif change > 0:
+            color = "#166534"
+            background = "#DCFCE7"
+            label = f"▲ +{change:,.2f}{unit}"
+        else:
+            color = "#991B1B"
+            background = "#FEE2E2"
+            label = f"▼ {change:,.2f}{unit}"
+
+    st.markdown(f'<span style="display:inline-block; padding:5px 11px; border-radius:20px; background-color:{background}; color:{color}; font-size:0.95rem; font-weight:600;">{label}</span>', unsafe_allow_html=True)
+
 col1, col2, col3, col4 = st.columns(4)
 
 with col1:
@@ -162,6 +206,11 @@ with col1:
             "Unemployment Rate",
             f"{unemployment['value']:.1f}%",
             help=f"Latest observation: {unemployment['date'].strftime('%B %Y')}")
+        current, previous = get_latest_two_values("Unemployment Rate")
+        display_change_pill(current, previous, " pp")
+    else:
+        st.metric("Unemployment Rate", "Unavailable")
+        display_change_pill(None, None)
 
 with col2:
     if employment is not None:
@@ -169,6 +218,11 @@ with col2:
             "Total Nonfarm Employment",
             f"{employment['value'] / 1000:,.1f}M",
             help=f"Latest observation: {employment['date'].strftime('%B %Y')}")
+        current, previous = get_latest_two_values("Total Nonfarm Employment")
+        display_change_pill(current / 1000 if current is not None else None, previous / 1000 if previous is not None else None, "M")
+    else:
+        st.metric("Total Nonfarm Employment", "Unavailable")
+        display_change_pill(None, None)
 
 with col3:
     if earnings is not None:
@@ -176,6 +230,11 @@ with col3:
             "Average Hourly Earnings",
             f"${earnings['value']:.2f}",
             help=f"Latest observation: {earnings['date'].strftime('%B %Y')}")
+        current, previous = get_latest_two_values("Average Hourly Earnings")
+        display_change_pill(current, previous, " dollars")
+    else:
+        st.metric("Average Hourly Earnings", "Unavailable")
+        display_change_pill(None, None)
 
 with col4:
     if inflation_rate is not None:
@@ -183,8 +242,11 @@ with col4:
             "CPI Inflation (12 Months)",
             f"{inflation_rate:.1f}%",
             help=f"Calculated using CPI observations through {inflation_date.strftime('%B %Y')}")
+        current, previous = get_latest_two_cpi_rates()
+        display_change_pill(current, previous, " pp")
     else:
         st.metric("CPI Inflation (12 Months)", "Unavailable")
+        display_change_pill(None, None)
 
 # Display data coverage
 st.divider()
