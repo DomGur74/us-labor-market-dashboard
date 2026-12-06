@@ -17,12 +17,38 @@ st.markdown("""
         padding-top: 2.5rem;
         padding-bottom: 3rem;
         max-width: 1400px; }
-    h1 {
-        color: #17324D;
-        font-size: 2.4rem;
-        font-weight: 750;
-        letter-spacing: -1.2px;
-        margin-bottom: 0.3rem; }
+   .dashboard-header {
+    background: linear-gradient(120deg, #17324D, #244F70);
+    padding: 30px 36px 24px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 16px rgba(15, 23, 42, 0.12); }
+.dashboard-header h1 {
+    color: #FFFFFF !important;
+    font-size: 2.4rem;
+    font-weight: 750;
+    letter-spacing: -1.2px;
+    margin: 12px 0 8px; }
+.dashboard-header p {
+    color: #DCE7F0 !important;
+    font-size: 1.05rem;
+    margin-bottom: 24px; }
+.header-label {
+    color: #B8D3E8;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px; }
+.header-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    color: #DCE7F0;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px; }
     h2, h3, h2 span, h3 span { color: #102A43 !important; font-weight: 750 !important; }
     .subtitle {
         color: #64748B;
@@ -79,11 +105,17 @@ def latest_observation(indicator):
     return observations.iloc[-1]
 
 # Dashboard heading
-st.title("U.S. Labor Market Monitor")
-
-st.markdown(
-    '<p class="subtitle">Tracking employment, wages, inflation, and productivity across the U.S. economy.</p>',
-    unsafe_allow_html=True)
+st.markdown("""
+<div class="dashboard-header">
+    <div class="header-label">UNITED STATES ECONOMIC DATA</div>
+    <h1>U.S. Labor Market Monitor</h1>
+    <p>Tracking employment, wages, inflation, and productivity across the U.S. economy.</p>
+    <div class="header-footer">
+        <span>LABOR MARKET INDICATORS</span>
+        <span>HISTORICAL DATA: 2022–2026</span>
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 # Calculate headline indicators
 unemployment = latest_observation("Unemployment Rate")
