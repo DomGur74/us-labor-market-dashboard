@@ -75,6 +75,13 @@ st.markdown("""
         font-weight: 750; }
     div[data-testid="stMetricDelta"] { font-size: 0.85rem; }
     hr { border-color: #E2E8F0; }
+    /* Improve readability across the dashboard */
+.stCaption, [data-testid="stCaptionContainer"] { font-size: 0.95rem !important; }
+.stMarkdown p { font-size: 1rem; }
+label, [data-testid="stWidgetLabel"] { font-size: 0.95rem !important; }
+div[data-testid="stMetricLabel"] { font-size: 0.95rem !important; }
+div[data-testid="stMetricValue"] { font-size: 1.8rem !important; }
+[data-testid="stMetricDelta"] { font-size: 0.9rem !important; }
 </style>
 """, unsafe_allow_html=True)
 
