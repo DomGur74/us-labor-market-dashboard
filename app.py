@@ -23,13 +23,13 @@ st.markdown("""
         font-weight: 750;
         letter-spacing: -1.2px;
         margin-bottom: 0.3rem; }
-    h2, h3 { color: #17324D; font-weight: 700; }
+     h2, h3 {color: #102A43; font-weight: 750;}
     .subtitle {
         color: #64748B;
         font-size: 1.05rem;
         margin-top: 0;
         margin-bottom: 2rem; }
-    p, label, [data-testid="stCaptionContainer"] { color: #475569; }
+    p, label, [data-testid="stCaptionContainer"] { color: #334155; }
     div[data-testid="stMetric"] {
         background-color: #FFFFFF;
         border: 1px solid #DCE5EF;
