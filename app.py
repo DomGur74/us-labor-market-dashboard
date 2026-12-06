@@ -231,7 +231,7 @@ for i, (indicator, unit) in enumerate(indicators):
     chart_data = data[data["series_name"] == indicator].sort_values("date").copy()
 
     with chart_columns[i % 2]:
-        st.markdown(f"**{indicator}**")
+        st.markdown(f"<h3 style='font-size: 1.6rem; text-decoration: underline; margin-bottom: 0.4rem;'>{indicator}</h3>", unsafe_allow_html=True)
         st.caption(f"Measurement: {unit}")
 
         if not chart_data.empty:
