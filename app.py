@@ -16,27 +16,41 @@ st.markdown("""
     .block-container {
         padding-top: 2.5rem;
         padding-bottom: 3rem;
-        max-width: 1400px;
-    }
-    h1, h2, h3 { color: #17324D; font-weight: 700; }
-    h1 { letter-spacing: -1px; }
+        max-width: 1400px; }
+    h1 {
+        color: #17324D;
+        font-size: 2.4rem;
+        font-weight: 750;
+        letter-spacing: -1.2px;
+        margin-bottom: 0.3rem; }
+    h2, h3 { color: #17324D; font-weight: 700; }
     .subtitle {
         color: #64748B;
-        font-size: 1rem;
-        margin-top: -12px;
-        margin-bottom: 25px; }
+        font-size: 1.05rem;
+        margin-top: 0;
+        margin-bottom: 2rem; }
     p, label, [data-testid="stCaptionContainer"] { color: #475569; }
     div[data-testid="stMetric"] {
         background-color: #FFFFFF;
         border: 1px solid #DCE5EF;
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
-    div[data-testid="stMetricLabel"] { color: #526277; font-weight: 600; }
-    div[data-testid="stMetricValue"] { color: #17324D; font-weight: 700; }
+        border-left: 4px solid #3B6F9C;
+        padding: 22px 20px;
+        border-radius: 10px;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+        min-height: 125px; }
+    div[data-testid="stMetricLabel"] {
+        color: #526277;
+        font-size: 0.9rem;
+        font-weight: 600; }
+    div[data-testid="stMetricValue"] {
+        color: #17324D;
+        font-size: 1.8rem;
+        font-weight: 750; }
+    div[data-testid="stMetricDelta"] { font-size: 0.85rem; }
     hr { border-color: #E2E8F0; }
 </style>
 """, unsafe_allow_html=True)
+
 # Load historical data
 DATA_PATH = Path("data/labor_market_data.csv")
 
