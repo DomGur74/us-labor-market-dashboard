@@ -215,31 +215,68 @@ indicators = [
     ("Consumer Price Index", "Index points"),
     ("Labor Productivity", "Percent change, annual rate")]
 
-# Create historical trend charts
+# Set up chart reset control
+if "employment_chart_reset" not in st.session_state:
+    st.session_state["employment_chart_reset"] = 0
+
+reset_count = st.session_state["employment_chart_reset"]
 chart_columns = st.columns(2)
 
+# Create historical trend charts
 for i, (indicator, unit) in enumerate(indicators):
-    chart_data = data[data["series_name"] == indicator].sort_values("date")
+    chart_data = data[data["series_name"] == indicator].sort_values("date").copy()
 
     with chart_columns[i % 2]:
         st.markdown(f"**{indicator}**")
         st.caption(f"Measurement: {unit}")
 
         if not chart_data.empty:
-            chart_data = chart_data[["date", "value"]].set_index("date")
-            chart_data = chart_data.rename(columns={"value": indicator})
+            if indicator == "Civilian Employment":
+                if st.button("Reset chart selection", key=f"reset_employment_{reset_count}"):
+                    st.session_state["employment_chart_reset"] += 1
+                    st.rerun()
 
-            st.line_chart(
-                chart_data,
-                height=280,
-                x_label="Date",
-                y_label=unit,
-                color="#3B6F9C")
+                fig = px.line(chart_data, x="date", y="value", labels={"date": "Date", "value": unit})
+                fig.update_traces(line_color="#3B6F9C")
+                fig.update_layout(height=350, dragmode="select", margin=dict(l=10, r=10, t=20, b=10), showlegend=False)
+                chart_event = st.plotly_chart(fig, key=f"employment_chart_{reset_count}", on_select="rerun", selection_mode="box", use_container_width=True)
+
+                selected_points = chart_event.selection.points
+
+                if selected_points:
+                    selected_dates = pd.to_datetime([point["x"] for point in selected_points])
+                    start_date = selected_dates.min()
+                    end_date = selected_dates.max()
+                    snapshot = chart_data[(chart_data["date"] >= start_date) & (chart_data["date"] <= end_date)]
+
+                    if not snapshot.empty:
+                        first_value = snapshot.iloc[0]["value"]
+                        last_value = snapshot.iloc[-1]["value"]
+                        absolute_change = last_value - first_value
+                        percentage_change = (absolute_change / first_value * 100) if first_value != 0 else None
+                        highest_value = snapshot["value"].max()
+                        lowest_value = snapshot["value"].min()
+
+                        st.markdown("**Selected Period Snapshot**")
+                        st.caption(f"{start_date:%b %Y} to {end_date:%b %Y}")
+
+                        snapshot_columns = st.columns(2)
+                        snapshot_columns[0].metric("Starting value", f"{first_value:,.0f}")
+                        snapshot_columns[1].metric("Ending value", f"{last_value:,.0f}")
+
+                        snapshot_columns = st.columns(2)
+                        snapshot_columns[0].metric("Absolute change", f"{absolute_change:+,.0f}")
+                        snapshot_columns[1].metric("Percentage change", f"{percentage_change:+.2f}%" if percentage_change is not None else "N/A")
+
+                        snapshot_columns = st.columns(2)
+                        snapshot_columns[0].metric("Highest value", f"{highest_value:,.0f}")
+                        snapshot_columns[1].metric("Lowest value", f"{lowest_value:,.0f}")
+            else:
+                chart_data = chart_data[["date", "value"]].set_index("date")
+                chart_data = chart_data.rename(columns={"value": indicator})
+                st.line_chart(chart_data, height=280, x_label="Date", y_label=unit, color="#3B6F9C")
         else:
             st.warning(f"No data available for {indicator}.")
 
-
-st.caption(
-    "Source: U.S. Bureau of Labor Statistics (BLS). "
-    "Employment figures are reported in thousands. "
-    "CPI inflation is calculated as the year-over-year percentage change.")
+# Display data source
+st.caption("Source: U.S. Bureau of Labor Statistics (BLS). Employment figures are reported in thousands. CPI inflation is calculated as the year-over-year percentage change.")
