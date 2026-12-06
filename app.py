@@ -155,6 +155,37 @@ st.caption(
 
 st.divider()
 
+
+# Display historical trends
+st.subheader("Historical Labor Market Trends")
+st.caption("Explore how key U.S. labor market indicators have changed over time.")
+
+# Define chart layout
+chart_columns = st.columns(2)
+
+indicators = [
+    ("Civilian Employment", "Civilian Employment"),
+    ("Total Nonfarm Employment", "Total Nonfarm Employment"),
+    ("Unemployment Rate", "Unemployment Rate"),
+    ("Average Hourly Earnings", "Average Hourly Earnings"),
+    ("Average Weekly Hours", "Average Weekly Hours"),
+    ("Consumer Price Index", "Consumer Price Index"),
+    ("Labor Productivity", "Labor Productivity")]
+
+# Create historical trend charts
+for i, (indicator, title) in enumerate(indicators):
+    chart_data = data[data["series_name"] == indicator].sort_values("date")
+
+    with chart_columns[i % 2]:
+        st.markdown(f"**{title}**")
+
+        if not chart_data.empty:
+            chart_data = chart_data[["date", "value"]].set_index("date")
+            chart_data = chart_data.rename(columns={"value": title})
+            st.line_chart(chart_data, height=280)
+        else:
+            st.warning(f"No data available for {title}.")
+
 st.caption(
     "Source: U.S. Bureau of Labor Statistics (BLS). "
     "Employment figures are reported in thousands. "
