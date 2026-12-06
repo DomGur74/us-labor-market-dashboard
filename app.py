@@ -215,14 +215,9 @@ indicators = [
     ("Consumer Price Index", "Index points"),
     ("Labor Productivity", "Percent change, annual rate")]
 
-# Set up chart reset control
-if "employment_chart_reset" not in st.session_state:
-    st.session_state["employment_chart_reset"] = 0
-
-reset_count = st.session_state["employment_chart_reset"]
+# Create independent charts for each indicator
 chart_columns = st.columns(2)
 
-# Create historical trend charts
 for i, (indicator, unit) in enumerate(indicators):
     chart_data = data[data["series_name"] == indicator].sort_values("date").copy()
 
@@ -231,50 +226,65 @@ for i, (indicator, unit) in enumerate(indicators):
         st.caption(f"Measurement: {unit}")
 
         if not chart_data.empty:
-            if indicator == "Civilian Employment":
-                if st.button("Reset chart selection", key=f"reset_employment_{reset_count}"):
-                    st.session_state["employment_chart_reset"] += 1
-                    st.rerun()
+            chart_min = chart_data["date"].min().date()
+            chart_max = chart_data["date"].max().date()
+            chart_key = indicator.lower().replace(" ", "_")
+            date_key = f"{chart_key}_date_range"
 
-                fig = px.line(chart_data, x="date", y="value", markers=True, labels={"date": "Date", "value": unit})
-                fig.update_traces(line_color="#3B6F9C")
-                fig.update_layout(height=350, dragmode="lasso", selectdirection="h", margin=dict(l=10, r=10, t=20, b=10), showlegend=False)
-                chart_event = st.plotly_chart(fig, key=f"employment_chart_{reset_count}", on_select="rerun", selection_mode="box", use_container_width=True)
-                selected_points = chart_event.selection.points
-                st.write("Full chart selection:", chart_event.selection)
-                
-                if selected_points:
-                    selected_dates = pd.to_datetime([point["x"] for point in selected_points])
-                    start_date = selected_dates.min()
-                    end_date = selected_dates.max()
-                    snapshot = chart_data[(chart_data["date"] >= start_date) & (chart_data["date"] <= end_date)]
+            # Reset this chart to its full historical range
+            if st.button("Reset date range", key=f"reset_{chart_key}"):
+                if date_key in st.session_state:
+                    del st.session_state[date_key]
+                st.rerun()
 
-                    if not snapshot.empty:
-                        first_value = snapshot.iloc[0]["value"]
-                        last_value = snapshot.iloc[-1]["value"]
-                        absolute_change = last_value - first_value
-                        percentage_change = (absolute_change / first_value * 100) if first_value != 0 else None
-                        highest_value = snapshot["value"].max()
-                        lowest_value = snapshot["value"].min()
+            # Select an independent date range
+            selected_range = st.date_input(
+                "Select date range",
+                value=(chart_min, chart_max),
+                min_value=chart_min,
+                max_value=chart_max,
+                key=date_key)
 
-                        st.markdown("**Selected Period Snapshot**")
-                        st.caption(f"{start_date:%b %Y} to {end_date:%b %Y}")
+            if len(selected_range) == 2:
+                start_date, end_date = selected_range
+                filtered_data = chart_data[
+                    (chart_data["date"] >= pd.Timestamp(start_date)) &
+                    (chart_data["date"] <= pd.Timestamp(end_date))]
 
-                        snapshot_columns = st.columns(2)
-                        snapshot_columns[0].metric("Starting value", f"{first_value:,.0f}")
-                        snapshot_columns[1].metric("Ending value", f"{last_value:,.0f}")
+                if not filtered_data.empty:
+                    # Create the interactive Plotly chart
+                    fig = px.line(filtered_data, x="date", y="value", markers=True, labels={"date": "Date", "value": unit})
+                    fig.update_traces(line_color="#3B6F9C", marker_color="#3B6F9C")
+                    fig.update_layout(height=350, margin=dict(l=10, r=10, t=20, b=10), showlegend=False, hovermode="x unified")
 
-                        snapshot_columns = st.columns(2)
-                        snapshot_columns[0].metric("Absolute change", f"{absolute_change:+,.0f}")
-                        snapshot_columns[1].metric("Percentage change", f"{percentage_change:+.2f}%" if percentage_change is not None else "N/A")
+                    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": True, "scrollZoom": True})
 
-                        snapshot_columns = st.columns(2)
-                        snapshot_columns[0].metric("Highest value", f"{highest_value:,.0f}")
-                        snapshot_columns[1].metric("Lowest value", f"{lowest_value:,.0f}")
+                    # Calculate the selected-period snapshot
+                    first_value = filtered_data.iloc[0]["value"]
+                    last_value = filtered_data.iloc[-1]["value"]
+                    absolute_change = last_value - first_value
+                    percentage_change = (absolute_change / first_value * 100) if first_value != 0 else None
+                    highest_value = filtered_data["value"].max()
+                    lowest_value = filtered_data["value"].min()
+
+                    st.markdown("**Selected Period Snapshot**")
+                    st.caption(f"{start_date:%b %Y} to {end_date:%b %Y}")
+
+                    snapshot_columns = st.columns(2)
+                    snapshot_columns[0].metric("Starting value", f"{first_value:,.2f}")
+                    snapshot_columns[1].metric("Ending value", f"{last_value:,.2f}")
+
+                    snapshot_columns = st.columns(2)
+                    snapshot_columns[0].metric("Absolute change", f"{absolute_change:+,.2f}")
+                    snapshot_columns[1].metric("Percentage change", f"{percentage_change:+.2f}%" if percentage_change is not None else "N/A")
+
+                    snapshot_columns = st.columns(2)
+                    snapshot_columns[0].metric("Highest value", f"{highest_value:,.2f}")
+                    snapshot_columns[1].metric("Lowest value", f"{lowest_value:,.2f}")
+                else:
+                    st.warning("No observations are available for the selected date range.")
             else:
-                chart_data = chart_data[["date", "value"]].set_index("date")
-                chart_data = chart_data.rename(columns={"value": indicator})
-                st.line_chart(chart_data, height=280, x_label="Date", y_label=unit, color="#3B6F9C")
+                st.info("Select both a start date and an end date.")
         else:
             st.warning(f"No data available for {indicator}.")
 
