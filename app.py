@@ -12,34 +12,31 @@ st.set_page_config(
 # Apply dashboard styling
 st.markdown("""
 <style>
+    .stApp { background-color: #F8FAFC; }
     .block-container {
         padding-top: 2.5rem;
         padding-bottom: 3rem;
         max-width: 1400px;
     }
-    h1 {
-        color: #17324D;
-        font-weight: 700;
-        letter-spacing: -1px;
-    }
+    h1, h2, h3 { color: #17324D; font-weight: 700; }
+    h1 { letter-spacing: -1px; }
     .subtitle {
         color: #64748B;
         font-size: 1rem;
         margin-top: -12px;
-        margin-bottom: 25px;
-    }
+        margin-bottom: 25px; }
+    p, label, [data-testid="stCaptionContainer"] { color: #475569; }
     div[data-testid="stMetric"] {
-        background-color: #F5F8FC;
-        border: 1px solid #E2E8F0;
-        padding: 18px;
-        border-radius: 10px;
-    }
-    div[data-testid="stMetricLabel"] {
-        color: #475569;
-    }
+        background-color: #FFFFFF;
+        border: 1px solid #DCE5EF;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+    div[data-testid="stMetricLabel"] { color: #526277; font-weight: 600; }
+    div[data-testid="stMetricValue"] { color: #17324D; font-weight: 700; }
+    hr { border-color: #E2E8F0; }
 </style>
 """, unsafe_allow_html=True)
-
 # Load historical data
 DATA_PATH = Path("data/labor_market_data.csv")
 
