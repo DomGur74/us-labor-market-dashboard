@@ -242,6 +242,7 @@ for i, (indicator, unit) in enumerate(indicators):
                 chart_event = st.plotly_chart(fig, key=f"employment_chart_{reset_count}", on_select="rerun", selection_mode="box", use_container_width=True)
 
                 selected_points = chart_event.selection.points
+                st.write("Selected points:", selected_points)
 
                 if selected_points:
                     selected_dates = pd.to_datetime([point["x"] for point in selected_points])
