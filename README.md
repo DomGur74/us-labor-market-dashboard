@@ -49,7 +49,7 @@ The indicators have different units and reporting frequencies. Labor productivit
 
 The historical dataset is stored at `data/labor_market_data.csv`. The data collection and update code is in `scripts/update_data.py`.
 
-The GitHub Actions workflow is located at `.github/workflows/update-data.yml`. It runs on a monthly schedule (the 20th of each month at 2pm central) and can also be started manually from the repository's Actions tab. 
+The GitHub Actions workflow is located at `.github/workflows/update-data.yml`. It runs on a monthly schedule (the 20th of each month at 8 am central) and can also be started manually from the repository's Actions tab. 
 
 During an update, the script:
 1. Requests recent observations for the seven selected BLS series.
