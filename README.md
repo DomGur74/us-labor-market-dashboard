@@ -13,17 +13,36 @@ The project uses the BLS Public Data API to retrieve observations. A GitHub Acti
 
 ## Indicators
 
-| Indicator | BLS series ID | Frequency | What it measures |
+The dashboard tracks seven key U.S. labor market and economic indicators from the Bureau of Labor Statistics (BLS).
 
+1. **Civilian Employment**
+   - BLS Series ID: `LNS12000000`
+   - Frequency: Monthly
 
-| Civilian Employment | `LNS12000000` | Monthly | Number of employed people in the civilian labor force. |
-| Total Nonfarm Employment | `CES0000000001` | Monthly | Number of employees on nonfarm payrolls. |
-| Unemployment Rate | `LNS14000000` | Monthly | Unemployed people as a percentage of the civilian labor force. |
-| Average Hourly Earnings | `CES0500000003` | Monthly | Average hourly earnings of employees. |
-| Average Weekly Hours | `CES0500000002` | Monthly | Average weekly hours worked by employees. |
-| Labor Productivity | `PRS85006092` | Quarterly | Nonfarm business labor productivity growth. |
-| Consumer Price Index (CPI) | `CUUR0000SA0` | Monthly | Consumer price index for all urban consumers, U.S. city average, all items. |
+2. **Total Nonfarm Employment**
+   - BLS Series ID: `CES0000000001`
+   - Frequency: Monthly
 
+3. **Unemployment Rate**
+   - BLS Series ID: `LNS14000000`
+   - Frequency: Monthly
+
+4. **Average Hourly Earnings**
+   - BLS Series ID: `CES0500000003`
+   - Frequency: Monthly
+
+5. **Average Weekly Hours**
+   - BLS Series ID: `CES0500000002`
+   - Frequency: Monthly
+
+6. **Consumer Price Index (CPI)**
+   - BLS Series ID: `CUUR0000SA0`
+   - Frequency: Monthly
+
+7. **Labor Productivity**
+   - BLS Series ID: `PRS85006092`
+   - Frequency: Quarterly
+     
 The indicators have different units and reporting frequencies. Labor productivity is quarterly, while the other six indicators are monthly. The dashboard calculates year-over-year CPI inflation for its summary display; the CPI chart itself shows the index.
 
 ## Data and Update Process
