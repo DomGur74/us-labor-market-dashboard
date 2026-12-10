@@ -85,5 +85,5 @@ README.md – Provides project information and setup instructions.
 
 ## AI Assistance Disclosure
 
-ChatGPT was used as a supplemental development tool to help explain code, troubleshoot errors, review implementation choices, and refine portions of the data-processing scripts and Streamlit dashboard. I reviewed and tested the project code and made the final decisions about the indicators, project requirements, data presentation, and implementation. The project was developed and completed through my own work with AI assistance.
+ChatGPT was used as a supplemental learning and development resource throughout this project. It assisted with understanding Python concepts, troubleshooting errors, reviewing code, and discussing implementation approaches for the data collection process and Streamlit dashboard. I made the final decisions regarding project scope, indicator selection, data processing, dashboard design, and implementation. I also reviewed and tested the code and completed the project with the assistance of these tools.
 
