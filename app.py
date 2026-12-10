@@ -10,7 +10,7 @@ st.set_page_config(
     page_icon="📊",
     layout="wide")
 
-# Apply dashboard styling
+# Apply dashboard styling AI assisted 
 st.markdown("""
 <style>
     .stApp { background-color: #F8FAFC; }
@@ -175,7 +175,7 @@ def get_latest_two_cpi_rates():
         return None, None
     return rates[-1], rates[-2]
 
-# Display a directional change pill
+# Display a directional change pill- AI assisted 
 def display_change_pill(current, previous, unit=""):
     if current is None or previous is None:
         color = "#64748B"
@@ -330,7 +330,7 @@ for i, (indicator, unit) in enumerate(indicators):
 
                     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": True, "scrollZoom": True})
 
-                    # Calculate the selected-period snapshot
+                    # Calculate the selected-period snapshot-AI assisted 
                     first_value = filtered_data.iloc[0]["value"]
                     last_value = filtered_data.iloc[-1]["value"]
                     absolute_change = last_value - first_value
