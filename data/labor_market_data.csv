@@ -55,8 +55,9 @@ date,year,period,series_name,series_id,frequency,value,footnotes
 2026-06-01,2026,M06,Total Nonfarm Employment,CES0000000001,Monthly,158892.0,
 2026-07-01,2026,M07,Total Nonfarm Employment,CES0000000001,Monthly,158882.0,
 2026-08-01,2026,M08,Total Nonfarm Employment,CES0000000001,Monthly,159068.0,
-2026-09-01,2026,M09,Total Nonfarm Employment,CES0000000001,Monthly,159128.0,preliminary
-2026-10-01,2026,M10,Total Nonfarm Employment,CES0000000001,Monthly,159293.0,preliminary
+2026-09-01,2026,M09,Total Nonfarm Employment,CES0000000001,Monthly,159071.0,
+2026-10-01,2026,M10,Total Nonfarm Employment,CES0000000001,Monthly,159215.0,preliminary
+2026-11-01,2026,M11,Total Nonfarm Employment,CES0000000001,Monthly,159209.0,preliminary
 2022-01-01,2022,M01,Average Weekly Hours,CES0500000002,Monthly,34.5,
 2022-02-01,2022,M02,Average Weekly Hours,CES0500000002,Monthly,34.7,
 2022-03-01,2022,M03,Average Weekly Hours,CES0500000002,Monthly,34.7,
@@ -113,8 +114,9 @@ date,year,period,series_name,series_id,frequency,value,footnotes
 2026-06-01,2026,M06,Average Weekly Hours,CES0500000002,Monthly,34.3,
 2026-07-01,2026,M07,Average Weekly Hours,CES0500000002,Monthly,34.3,
 2026-08-01,2026,M08,Average Weekly Hours,CES0500000002,Monthly,34.4,
-2026-09-01,2026,M09,Average Weekly Hours,CES0500000002,Monthly,34.4,preliminary
+2026-09-01,2026,M09,Average Weekly Hours,CES0500000002,Monthly,34.4,
 2026-10-01,2026,M10,Average Weekly Hours,CES0500000002,Monthly,34.4,preliminary
+2026-11-01,2026,M11,Average Weekly Hours,CES0500000002,Monthly,34.4,preliminary
 2022-01-01,2022,M01,Average Hourly Earnings,CES0500000003,Monthly,31.6,
 2022-02-01,2022,M02,Average Hourly Earnings,CES0500000003,Monthly,31.64,
 2022-03-01,2022,M03,Average Hourly Earnings,CES0500000003,Monthly,31.8,
@@ -171,8 +173,9 @@ date,year,period,series_name,series_id,frequency,value,footnotes
 2026-06-01,2026,M06,Average Hourly Earnings,CES0500000003,Monthly,37.59,
 2026-07-01,2026,M07,Average Hourly Earnings,CES0500000003,Monthly,37.64,
 2026-08-01,2026,M08,Average Hourly Earnings,CES0500000003,Monthly,37.76,
-2026-09-01,2026,M09,Average Hourly Earnings,CES0500000003,Monthly,37.86,preliminary
-2026-10-01,2026,M10,Average Hourly Earnings,CES0500000003,Monthly,38.0,preliminary
+2026-09-01,2026,M09,Average Hourly Earnings,CES0500000003,Monthly,37.88,
+2026-10-01,2026,M10,Average Hourly Earnings,CES0500000003,Monthly,38.02,preliminary
+2026-11-01,2026,M11,Average Hourly Earnings,CES0500000003,Monthly,38.1,preliminary
 2022-01-01,2022,M01,Consumer Price Index,CUUR0000SA0,Monthly,281.148,
 2022-02-01,2022,M02,Consumer Price Index,CUUR0000SA0,Monthly,283.716,
 2022-03-01,2022,M03,Consumer Price Index,CUUR0000SA0,Monthly,287.504,
@@ -230,6 +233,7 @@ date,year,period,series_name,series_id,frequency,value,footnotes
 2026-08-01,2026,M08,Consumer Price Index,CUUR0000SA0,Monthly,334.98,
 2026-09-01,2026,M09,Consumer Price Index,CUUR0000SA0,Monthly,336.94,
 2026-10-01,2026,M10,Consumer Price Index,CUUR0000SA0,Monthly,337.511,
+2026-11-01,2026,M11,Consumer Price Index,CUUR0000SA0,Monthly,336.04,
 2022-01-01,2022,M01,Civilian Employment,LNS12000000,Monthly,157081.0,Data affected by changes in population controls.
 2022-02-01,2022,M02,Civilian Employment,LNS12000000,Monthly,157654.0,
 2022-03-01,2022,M03,Civilian Employment,LNS12000000,Monthly,158238.0,
@@ -287,6 +291,7 @@ date,year,period,series_name,series_id,frequency,value,footnotes
 2026-08-01,2026,M08,Civilian Employment,LNS12000000,Monthly,162746.0,
 2026-09-01,2026,M09,Civilian Employment,LNS12000000,Monthly,163152.0,
 2026-10-01,2026,M10,Civilian Employment,LNS12000000,Monthly,163615.0,
+2026-11-01,2026,M11,Civilian Employment,LNS12000000,Monthly,163637.0,
 2022-01-01,2022,M01,Unemployment Rate,LNS14000000,Monthly,4.0,
 2022-02-01,2022,M02,Unemployment Rate,LNS14000000,Monthly,3.9,
 2022-03-01,2022,M03,Unemployment Rate,LNS14000000,Monthly,3.7,
@@ -344,22 +349,23 @@ date,year,period,series_name,series_id,frequency,value,footnotes
 2026-08-01,2026,M08,Unemployment Rate,LNS14000000,Monthly,4.1,
 2026-09-01,2026,M09,Unemployment Rate,LNS14000000,Monthly,4.2,
 2026-10-01,2026,M10,Unemployment Rate,LNS14000000,Monthly,4.1,
+2026-11-01,2026,M11,Unemployment Rate,LNS14000000,Monthly,4.0,
 2022-01-01,2022,Q01,Labor Productivity,PRS85006092,Quarterly,-4.9,
 2022-04-01,2022,Q02,Labor Productivity,PRS85006092,Quarterly,-2.9,
-2022-07-01,2022,Q03,Labor Productivity,PRS85006092,Quarterly,0.0,revised
+2022-07-01,2022,Q03,Labor Productivity,PRS85006092,Quarterly,0.0,
 2022-10-01,2022,Q04,Labor Productivity,PRS85006092,Quarterly,2.3,
-2023-01-01,2023,Q01,Labor Productivity,PRS85006092,Quarterly,1.4,revised
-2023-04-01,2023,Q02,Labor Productivity,PRS85006092,Quarterly,3.5,revised
-2023-07-01,2023,Q03,Labor Productivity,PRS85006092,Quarterly,4.8,revised
-2023-10-01,2023,Q04,Labor Productivity,PRS85006092,Quarterly,4.2,revised
-2024-01-01,2024,Q01,Labor Productivity,PRS85006092,Quarterly,1.2,revised
-2024-04-01,2024,Q02,Labor Productivity,PRS85006092,Quarterly,3.6,revised
-2024-07-01,2024,Q03,Labor Productivity,PRS85006092,Quarterly,3.4,revised
-2024-10-01,2024,Q04,Labor Productivity,PRS85006092,Quarterly,2.1,revised
-2025-01-01,2025,Q01,Labor Productivity,PRS85006092,Quarterly,-0.1,revised
+2023-01-01,2023,Q01,Labor Productivity,PRS85006092,Quarterly,1.4,
+2023-04-01,2023,Q02,Labor Productivity,PRS85006092,Quarterly,3.5,
+2023-07-01,2023,Q03,Labor Productivity,PRS85006092,Quarterly,4.8,
+2023-10-01,2023,Q04,Labor Productivity,PRS85006092,Quarterly,4.2,
+2024-01-01,2024,Q01,Labor Productivity,PRS85006092,Quarterly,1.2,
+2024-04-01,2024,Q02,Labor Productivity,PRS85006092,Quarterly,3.6,
+2024-07-01,2024,Q03,Labor Productivity,PRS85006092,Quarterly,3.4,
+2024-10-01,2024,Q04,Labor Productivity,PRS85006092,Quarterly,2.1,
+2025-01-01,2025,Q01,Labor Productivity,PRS85006092,Quarterly,-0.1,
 2025-04-01,2025,Q02,Labor Productivity,PRS85006092,Quarterly,4.2,
-2025-07-01,2025,Q03,Labor Productivity,PRS85006092,Quarterly,4.5,revised
-2025-10-01,2025,Q04,Labor Productivity,PRS85006092,Quarterly,1.2,revised
-2026-01-01,2026,Q01,Labor Productivity,PRS85006092,Quarterly,1.4,revised
-2026-04-01,2026,Q02,Labor Productivity,PRS85006092,Quarterly,2.1,revised
-2026-07-01,2026,Q03,Labor Productivity,PRS85006092,Quarterly,3.6,
+2025-07-01,2025,Q03,Labor Productivity,PRS85006092,Quarterly,4.5,
+2025-10-01,2025,Q04,Labor Productivity,PRS85006092,Quarterly,1.2,
+2026-01-01,2026,Q01,Labor Productivity,PRS85006092,Quarterly,1.4,
+2026-04-01,2026,Q02,Labor Productivity,PRS85006092,Quarterly,2.1,
+2026-07-01,2026,Q03,Labor Productivity,PRS85006092,Quarterly,4.9,revised
