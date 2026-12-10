@@ -61,6 +61,20 @@ During an update, the script:
 
 This scheduled workflow keeps data collection separate from dashboard use. Opening the Streamlit dashboard does not trigger a new data collection request.
 
+##Parts of the Project
+
+app.py – Main Streamlit dashboard application.
+
+data/labor_market_data.csv – Historical dataset used by the dashboard.
+
+scripts/update_data.py – Retrieves, processes, and updates BLS observations.
+
+.github/workflows/update-data.yml – Automates monthly dataset updates through GitHub Actions.
+
+requirements.txt – Lists the Python packages required to run the project.
+
+README.md – Provides project information and setup instructions.
+
 ## Data Sources and References
 
 - U.S. Bureau of Labor Statistics, [Public Data API](https://www.bls.gov/developers/): source of the labor market and price observations used in this project.
