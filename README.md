@@ -61,7 +61,7 @@ During an update, the script:
 
 This scheduled workflow keeps data collection separate from dashboard use. Opening the Streamlit dashboard does not trigger a new data collection request.
 
-##Parts of the Project
+## Parts of the Project
 
 app.py – Main Streamlit dashboard application.
 
