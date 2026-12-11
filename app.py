@@ -288,6 +288,16 @@ indicators = [
     ("Consumer Price Index", "Index points"),
     ("Labor Productivity", "Percent change, annual rate")]
 
+# Explain what each labor market indicator measures
+indicator_explanations = {
+    "Civilian Employment": "Measures the number of people employed in the civilian population. Changes help show whether the labor market is creating or losing jobs.",
+    "Total Nonfarm Employment": "Measures the number of payroll jobs across nonfarm industries. It is a key indicator of overall employment growth and business hiring activity.",
+    "Unemployment Rate": "Measures the percentage of the labor force that is unemployed and actively seeking work. An increasing rate can signal weakening labor market conditions.",
+    "Average Hourly Earnings": "Tracks average hourly wages for private-sector employees. Wage growth helps indicate changes in worker earnings and potential inflationary pressure.",
+    "Average Weekly Hours": "Measures the average number of hours worked per week by private-sector employees. Employers may adjust working hours before making broader hiring or staffing changes.",
+    "Consumer Price Index": "Measures changes in prices paid by consumers for a basket of goods and services. Its year-over-year change provides a measure of consumer inflation.",
+    "Labor Productivity": "Measures the change in output produced per hour worked. Productivity growth can support higher wages and economic growth without equivalent increases in labor costs."}
+
 # Create independent charts for each indicator
 chart_columns = st.columns(2)
 
