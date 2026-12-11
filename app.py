@@ -360,11 +360,11 @@ snapshot_columns = st.columns(2)
 snapshot_columns[0].metric("Highest value", f"{highest_value:,.2f}{'%' if indicator == 'Labor Productivity' else ''}")
 snapshot_columns[1].metric("Lowest value", f"{lowest_value:,.2f}{'%' if indicator == 'Labor Productivity' else ''}")
 
-                    else:
-                        st.warning("No observations are available for the selected date range.")
                 else:
-                     st.info("Select both a start date and an end date.")
+                    st.warning("No observations are available for the selected date range.")
             else:
+                st.info("Select both a start date and an end date.")
+        else:
             st.warning(f"No data available for {indicator}.")
 
 # Display data source
