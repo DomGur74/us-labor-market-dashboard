@@ -247,6 +247,8 @@ with col4:
     else:
         st.metric("CPI Inflation (12 Months)", "Unavailable")
         display_change_pill(None, None)
+        
+st.caption("Color key: Green indicates an increase; red indicates a decrease. Colors show direction of change.")
 
 # Display data coverage
 st.divider()
