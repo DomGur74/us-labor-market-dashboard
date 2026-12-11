@@ -4,11 +4,6 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-# Configure dashboard
-st.set_page_config(
-    page_title="Labor Market Insights",
-    page_icon="📊",
-    layout="wide")
 
 # Dashboard title and subtitle
 st.title("Labor Market Insights")
