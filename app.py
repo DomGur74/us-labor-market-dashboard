@@ -4,11 +4,11 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-
-# Dashboard title and subtitle
-st.title("Labor Market Insights")
-st.markdown(
-    "Tracking employment, wages, inflation, productivity, and labor market trends across the United States.")
+# Configure dashboard
+st.set_page_config(
+    page_title="Labor Market Insights",
+    page_icon="📊",
+    layout="wide")
 
 # Apply dashboard styling AI assisted 
 st.markdown("""
@@ -119,8 +119,8 @@ def latest_observation(indicator):
 st.markdown("""
 <div class="dashboard-header">
     <div class="header-label">UNITED STATES ECONOMIC DATA</div>
-    <h1>U.S. Labor Market Monitor</h1>
-    <p>Tracking employment, wages, inflation, and productivity across the U.S. economy.</p>
+    <h1>Labor Market Insights</h1>
+    <p>Tracking employment, wages, inflation, productivity, and labor market trends across the United States.</p>
     <div class="header-footer">
         <span>LABOR MARKET INDICATORS</span>
         <span>HISTORICAL DATA: 2022–2026</span>
