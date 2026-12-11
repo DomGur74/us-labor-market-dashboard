@@ -6,7 +6,9 @@ import streamlit as st
 
 # Configure dashboard
 st.set_page_config(
-    page_title="U.S. Labor Market Monitor",
+    st.title("Labor Market Insights")
+st.markdown(
+    "Tracking employment, wages, inflation, productivity, and labor market trends across the United States.")
     page_icon="📊",
     layout="wide")
 
