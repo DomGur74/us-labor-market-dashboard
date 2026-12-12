@@ -115,7 +115,7 @@ def latest_observation(indicator):
 
     return observations.iloc[-1]
 
-# Dashboard heading
+# Dashboard heading - AI assisted
 st.markdown("""
 <div class="dashboard-header">
     <div class="header-label">UNITED STATES ECONOMIC DATA</div>
@@ -161,7 +161,7 @@ def get_latest_two_values(indicator):
         return None, None
     return indicator_data.iloc[-1]["value"], indicator_data.iloc[-2]["value"]
 
-# Calculate the latest two available year-over-year CPI inflation rates
+# Calculate the latest two available year-over-year CPI inflation rates - AI assisted
 def get_latest_two_cpi_rates():
     cpi_data = data[data["series_name"] == "Consumer Price Index"].dropna(subset=["value"]).sort_values("date")
     rates = []
@@ -298,7 +298,7 @@ indicator_explanations = {
     "Consumer Price Index": "Measures changes in prices paid by consumers for a basket of goods and services. Its year-over-year change provides a measure of consumer inflation.",
     "Labor Productivity": "Measures the change in output produced per hour worked. Productivity growth can support higher wages and economic growth without equivalent increases in labor costs."}
 
-# Create independent charts for each indicator
+# Create independent charts for each indicator - AI assisted
 chart_columns = st.columns(2)
 
 for i, (indicator, unit) in enumerate(indicators):
@@ -315,13 +315,13 @@ for i, (indicator, unit) in enumerate(indicators):
             chart_key = indicator.lower().replace(" ", "_")
             date_key = f"{chart_key}_date_range"
 
-            # Reset this chart to its full historical range
+            # Reset this chart to its full historical range - AI assisted
             if st.button("Reset date range", key=f"reset_{chart_key}"):
                 if date_key in st.session_state:
                     del st.session_state[date_key]
                 st.rerun()
 
-            # Select an independent date range
+            # Select an independent date range - AI assisted
             selected_range = st.date_input(
                 "Select date range",
                 value=(chart_min, chart_max),
@@ -344,7 +344,7 @@ for i, (indicator, unit) in enumerate(indicators):
 
                     st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": True, "scrollZoom": True})
 
-                    # Calculate the selected-period snapshot
+                    # Calculate the selected-period snapshot - AI assisted
                     first_value = filtered_data.iloc[0]["value"]
                     last_value = filtered_data.iloc[-1]["value"]
                     absolute_change = last_value - first_value
