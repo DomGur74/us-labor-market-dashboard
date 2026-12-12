@@ -1,4 +1,4 @@
-# U.S. Labor Market Monitor
+# U.S. Labor Market Insight Dashboard
 
 An interactive dashboard for exploring key U.S. labor market and economic indicators using data from the U.S. Bureau of Labor Statistics (BLS).
 
