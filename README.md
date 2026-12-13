@@ -4,6 +4,7 @@ An interactive dashboard for exploring key U.S. labor market and economic indica
 
 **Live dashboard:** https://doms-us-labor-market-dashboard.streamlit.app/  
 **GitHub repository:** https://github.com/DomGur74/us-labor-market-dashboard
+**Youtube Link:** https://youtu.be/MCVB7N0xZ7A
 
 ## Project Overview
 
